@@ -22,21 +22,21 @@ int main(int argc, char *argv[]) {
     printf("Block size       : %ld\n", (long)file.st_blksize);
     printf("Blocks allocated : %ld\n", (long)file.st_blocks);
     printf("Inode number     : %llu\n",
-           (unsigned long long)file.st_ino);
+        (unsigned long long)file.st_ino);
 
     printf("Last accessed   : %s", ctime(&file.st_atime));
     printf("Last modified   : %s", ctime(&file.st_mtime));
 
     printf("File size        : %lld bytes\n",
-           (long long)file.st_size);
+        (long long)file.st_size);
 
     printf("Number of links  : %lu\n",
-           (unsigned long)file.st_nlink);
+        (unsigned long)file.st_nlink);
 
     printf("Permissions      : ");
 
     printf("%c", S_ISDIR(file.st_mode) ? 'd' :
-                  S_ISREG(file.st_mode) ? '-' : '?');
+                S_ISREG(file.st_mode) ? '-' : '?');
 
     printf("%c", (file.st_mode & S_IRUSR) ? 'r' : '-');
     printf("%c", (file.st_mode & S_IWUSR) ? 'w' : '-');

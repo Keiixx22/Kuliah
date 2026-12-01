@@ -27,7 +27,7 @@ int main(int argc, char *argv[]) {
 
             if (i < 0) {
                 printf("%s program not loaded using exec system call\n",
-                       argv[2]);
+                    argv[2]);
                 exit(-1);
             }
 
