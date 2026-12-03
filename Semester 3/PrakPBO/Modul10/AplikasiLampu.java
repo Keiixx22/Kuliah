@@ -10,7 +10,7 @@ public class AplikasiLampu {
        IO.println("Ketikkan:");
        IO.println("0 untuk mematikan lampu");
        IO.println("1 untuk menyalakan lampu");
-       IO.println("2 untuk meredupkan lampu");
+       IO.println("2 untuk meredupkan lampu"); //Tugas
 
         int pilihan = sc.nextInt();
         lampu.setSaklar(pilihan);

@@ -1,10 +1,10 @@
 interface ActivityLampu {
     public static final int lampuHidup = 1;
     public static final int lampuMati = 0;
-    public static final int lampuRedup = 2;
+    public static final int lampuRedup = 2; //Tugas
     public abstract void matikanLampu();
     public abstract void hidupkanLampu();
-    public abstract void redupkanLampu();
+    public abstract void redupkanLampu(); // Tugas
 }
 
 public class Lampu implements ActivityLampu {
@@ -30,6 +30,8 @@ public class Lampu implements ActivityLampu {
         }
     }
 
+
+    // TUGAS BANGGG
     @Override
     public void redupkanLampu() {
         if (statusLampu == lampuRedup) {
