@@ -8,8 +8,9 @@ static class NestedClass {
 
     static class StaticNestedClass {
         static String jurusan = "informatika";
+
         void aksesPrintNama() {
-            var outer = new NestedClass();
+            NestedClass outer = new NestedClass();
             outer.printNama();
         }
     }
@@ -20,11 +21,12 @@ static class NestedClass {
         }
     }
 }
+
 void main() {
-    var staticNested = new NestedClass.StaticNestedClass();
+    NestedClass.StaticNestedClass staticNested = new NestedClass.StaticNestedClass();
     staticNested.aksesPrintNama();
 
-    var outer = new NestedClass();
-    var inner = outer.new InnerClass();
+    NestedClass outer = new NestedClass();
+    NestedClass.InnerClass inner = outer.new InnerClass();
     inner.aksesJurusan();
 }
