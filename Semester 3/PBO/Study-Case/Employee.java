@@ -4,6 +4,7 @@ interface Payable {
 
 interface Taxable {
     double TAX_RATE = 0.05;
+    double getTaxRate(); //Latihan 4 nomor 5
     double calculateTax();
 }
 
