@@ -3,6 +3,8 @@
 #include <unistd.h>
 #include <dirent.h>
 
+
+
 int main(void) {
     struct dirent **namelist;
     int n, i;
