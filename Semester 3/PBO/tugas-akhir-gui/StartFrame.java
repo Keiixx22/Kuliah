@@ -3,7 +3,7 @@ import javax.swing.*;
 
 public class StartFrame extends JFrame {
     private final JTextField namaField = new JTextField();
-    private final JRadioButton warrior = new JRadioButton("Warrior (HP 120, MP 30, ATK 15)", true);
+    private final JRadioButton warrior = new JRadioButton("Warrior (HP 120, MP 30, ATK 16)", true);
     private final JRadioButton mage = new JRadioButton("Mage (HP 85, MP 80, ATK 20)", true);
     private final JRadioButton assassin = new JRadioButton("Assassin (HP 100, MP 50, ATK 18)", true);
 

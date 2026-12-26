@@ -4,7 +4,7 @@ public class Warrior extends Hero {
     @Override
     public int pakaiSkill(Karakter target) {
         if (!pakaiMp(15)) return -1;
-        return target.terimaDamage(getAttack());
+        return target.terimaDamage((int) (getAttack() * 1.5));
     }
 
     @Override

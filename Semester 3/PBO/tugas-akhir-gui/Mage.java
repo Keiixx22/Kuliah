@@ -4,7 +4,7 @@ public class Mage extends Hero {
     @Override
     public int pakaiSkill(Karakter target) {
         if (!pakaiMp(20)) return -1;
-        return target.terimaDamage(getAttack());
+        return target.terimaDamage((int) (getAttack() * 1.5));
     }
 
     @Override
