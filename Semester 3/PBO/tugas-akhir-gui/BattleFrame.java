@@ -2,6 +2,7 @@ import java.awt.*;
 import javax.swing.*;
 
 public class BattleFrame extends JFrame {
+
     private final Hero player;
     private Monster musuh = new Monster("Goblin", 70, 10);
     private int stage = 1;
@@ -39,7 +40,7 @@ public class BattleFrame extends JFrame {
         tengah.add(karakter);
         tengah.add(new JScrollPane(log));
         add(tengah, BorderLayout.CENTER);
-        
+
         JPanel aksi = new JPanel(new GridLayout(1, 4, 5, 0));
         aksi.add(tombol("Attack", this::attack));
         aksi.add(tombol("Skill", this::skill));
@@ -53,7 +54,7 @@ public class BattleFrame extends JFrame {
 
     private void refresh() {
         header.setText("STAGE " + stage + " / 3 - " + musuh.getNama().toUpperCase());
-        heroNama.setText(player.getNama() + " (" + player.getClass().getSimpleName() +")");
+        heroNama.setText(player.getNama() + " (" + player.getClass().getSimpleName() + ")");
         isi(heroHp, "HP", player.getHp(), player.getMaxHp());
         isi(heroMp, "MP", player.getMp(), player.getMaxMp());
         potion.setText("Potion: " + player.getJumlahPotion());
@@ -70,7 +71,7 @@ public class BattleFrame extends JFrame {
 
     private void skill() {
         int damage = player.pakaiSkill(musuh);
-        if(damage < 0) {
+        if (damage < 0) {
             catat("MP tidak cukup!");
             return;
         }
@@ -102,7 +103,7 @@ public class BattleFrame extends JFrame {
 
     private void balasMusuh() {
         giliranMusuh++;
-        if(musuh instanceof BossMonster boss && giliranMusuh % 3 == 0 ) {
+        if (musuh instanceof BossMonster boss && giliranMusuh % 3 == 0) {
             catat(boss.getNamaSkill() + "! " + boss.pakaiSkill(player) + " damage.");
         } else {
             catat(musuh.getNama() + " menyerang: " + musuh.serang(player) + " damage.");
@@ -110,7 +111,7 @@ public class BattleFrame extends JFrame {
     }
 
     private void menang() {
-        if(stage == 3) {
+        if (stage == 3) {
             akhiriGame("Selamat, " + player.getNama() + "! " + musuh.getNama() + " berhasil dikalahkan.");
             return;
         }
@@ -125,8 +126,17 @@ public class BattleFrame extends JFrame {
     }
 
     private void akhiriGame(String pesan) {
-        String[] pilihan = {"Main Lagi", "Keluar"};
-        int pilih = JOptionPane.showOptionDialog(this, pesan, "Selesai", JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, pilihan, pilihan[0]);
+        String[] pilihan = { "Main Lagi", "Keluar" };
+        int pilih = JOptionPane.showOptionDialog(
+            this,
+            pesan,
+            "Selesai",
+            JOptionPane.DEFAULT_OPTION,
+            JOptionPane.INFORMATION_MESSAGE,
+            null,
+            pilihan,
+            pilihan[0]
+        );
         dispose();
         if (pilih == 0) new StartFrame().setVisible(true);
         else System.exit(0);
@@ -146,7 +156,7 @@ public class BattleFrame extends JFrame {
 
     private static JPanel panel(JComponent... isi) {
         JPanel p = new JPanel(new GridLayout(0, 1, 0, 5));
-        for(JComponent c : isi) p.add(c);
+        for (JComponent c : isi) p.add(c);
         return p;
     }
 

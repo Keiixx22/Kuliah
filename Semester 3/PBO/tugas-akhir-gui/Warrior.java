@@ -1,5 +1,8 @@
 public class Warrior extends Hero {
-    public Warrior(String nama) {super(nama, 120, 30, 16);}
+
+    public Warrior(String nama) {
+        super(nama, 120, 30, 16);
+    }
 
     @Override
     public int pakaiSkill(Karakter target) {
@@ -8,5 +11,7 @@ public class Warrior extends Hero {
     }
 
     @Override
-    public String getNamaSkill() {return "Heavy Strike";}
+    public String getNamaSkill() {
+        return "Heavy Strike";
+    }
 }

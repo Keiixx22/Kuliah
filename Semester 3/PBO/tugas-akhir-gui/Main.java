@@ -2,6 +2,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 public class Main {
+
     void main() {
         SwingUtilities.invokeLater(() -> {
             try {

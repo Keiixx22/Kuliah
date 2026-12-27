@@ -2,6 +2,7 @@ import java.awt.*;
 import javax.swing.*;
 
 public class StartFrame extends JFrame {
+
     private final JTextField namaField = new JTextField();
     private final JRadioButton warrior = new JRadioButton("Warrior (HP 120, MP 30, ATK 16)", true);
     private final JRadioButton mage = new JRadioButton("Mage (HP 85, MP 80, ATK 20)", true);
@@ -17,12 +18,12 @@ public class StartFrame extends JFrame {
         judul.setFont(judul.getFont().deriveFont(Font.BOLD, 22f));
         add(judul, BorderLayout.NORTH);
 
-        JPanel form = new JPanel(new GridLayout(0,1,0,4));
-        form.setBorder(BorderFactory.createEmptyBorder(10,30,10,30));
+        JPanel form = new JPanel(new GridLayout(0, 1, 0, 4));
+        form.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
         form.add(new JLabel("Nama Karakter: "));
         form.add(namaField);
         ButtonGroup grup = new ButtonGroup();
-        for (JRadioButton r : new JRadioButton[] {warrior, mage, assassin}) {
+        for (JRadioButton r : new JRadioButton[] { warrior, mage, assassin }) {
             grup.add(r);
             form.add(r);
         }
@@ -35,7 +36,7 @@ public class StartFrame extends JFrame {
 
     private void mulai() {
         String nama = namaField.getText().trim();
-        if(nama.isEmpty()) {
+        if (nama.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Nama tidak boleh kosong!");
             return;
         }

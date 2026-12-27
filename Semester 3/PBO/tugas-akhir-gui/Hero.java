@@ -1,4 +1,5 @@
 public abstract class Hero extends Karakter implements SkillKhusus {
+
     private int mp;
     private final int maxMp;
     private int jumlahPotion = 3;
@@ -22,7 +23,7 @@ public abstract class Hero extends Karakter implements SkillKhusus {
 
     @Override
     public int terimaDamage(int damage) {
-        if(bertahan) damage /= 2;
+        if (bertahan) damage /= 2;
         bertahan = false;
         return super.terimaDamage(damage);
     }
@@ -44,7 +45,15 @@ public abstract class Hero extends Karakter implements SkillKhusus {
         return true;
     }
 
-    public int getMp() {return mp;}
-    public int getMaxMp() {return maxMp;}
-    public int getJumlahPotion() {return jumlahPotion;}
+    public int getMp() {
+        return mp;
+    }
+
+    public int getMaxMp() {
+        return maxMp;
+    }
+
+    public int getJumlahPotion() {
+        return jumlahPotion;
+    }
 }
